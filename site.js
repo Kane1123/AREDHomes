@@ -55,14 +55,16 @@ window.ARED = {
       lineHi: "चार घर, हर मंज़िल पर एक, सामने पार्क।",
       facts: [
         ["4 bedrooms", "on every floor", "4 बेडरूम", "हर मंज़िल पर"],
+        ["1,194 sq ft", "on every floor, wall to wall with the balcony", "1,194 वर्ग फुट", "हर मंज़िल पर, दीवार से दीवार तक, बालकनी सहित"],
+        ["1,292 sq ft", "plot", "1,292 वर्ग फुट", "प्लॉट"],
         ["3 bathrooms", "two of them attached", "3 बाथरूम", "दो बेडरूम से जुड़े"],
-        ["120 sq m", "plot", "120 वर्ग मीटर", "प्लॉट"],
         ["Lift", "and stilt parking", "लिफ्ट", "और स्टिल्ट पार्किंग"]
       ],
       tour: true,
       plan: true,        // the floor plan section, drawn in plandata.js
       looks: true,
       gallery: [
+        ["arches-day.jpg", "The front by day", "दिन में सामने का हिस्सा"],
         ["arches-evening.jpg", "The front in the evening", "शाम को सामने का हिस्सा"],
         ["dining.jpg", "Dining for six", "छह लोगों की डाइनिंग"],
         ["kitchen.jpg", "Kitchen", "रसोई"],
@@ -85,7 +87,7 @@ window.ARED = {
       lineHi: "स्टिल्ट पार्किंग के ऊपर चार फ्लोर। पहले जुड़ें, प्लान सबसे पहले देखें।",
       facts: [
         ["Stilt + 4", "low-rise, with parking below", "स्टिल्ट + 4", "लो-राइज़, नीचे पार्किंग"],
-        ["120 sq m", "plot", "120 वर्ग मीटर", "प्लॉट"]
+        ["1,292 sq ft", "plot", "1,292 वर्ग फुट", "प्लॉट"]
       ],
       tour: false, looks: false, gallery: []
     },

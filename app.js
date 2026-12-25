@@ -103,8 +103,9 @@ function drawProject() {
   drawPriority();
   if (p.stage == 'available') { $('pa').href = '#visit'; $('pa').removeAttribute('target'); }
   $('pt').hidden = !p.tour; $('pg').hidden = p.stage != 'soon'; $('looks').hidden = !p.looks; $('pp').hidden = !p.plan; $('pp').href = '#' + p.id + '-plan';
-  if (p.plan && !window.planWanted) { window.planWanted = true; const add = u => new Promise(ok => { const s = el('script'); s.src = u; s.onload = ok; document.body.append(s); }); add('plandata.js').then(() => add('plan.js')).then(toPlan); }
+  if (p.plan && !window.planWanted) { window.planWanted = true; const add = u => new Promise(ok => { const s = el('script'); s.src = u; s.onload = ok; document.body.append(s); }); add('plandata.js').then(() => add('plan.js')).then(() => { toPlan(); return add('views.js'); }); }
   if (window.drawPlan) drawPlan(!!p.plan); else $('plan').hidden = !p.plan;
+  $('pi').parentElement.classList.toggle('has3', !!p.plan); window.viewsWanted = !!p.plan; if (window.drawViews) drawViews(!!p.plan); else { $('views').hidden = !p.plan; $('pi').hidden = !!p.plan; }
   if (p.plan) link($('psh'), `Floor plan, room sizes and direction of ${p.name}, ${p.sector}: ${location.href.split('#')[0]}#${p.id}-plan`, true); picture($('pi'), p);
   $('pf').textContent = ''; for (const f of p.facts || []) { const l = el('li'); l.append(el('b', '', T(f[0], f[2])), el('span', 's', T(f[1], f[3]))); $('pf').append(l); }
   $('gal').textContent = ''; $('gal').hidden = !(p.gallery || []).length; for (const [s, e, h] of p.gallery || []) { const f = el('figure'), m = new Image(); m.loading = 'lazy'; src(m, s, '(max-width:760px) 120vw, 46vw'); m.alt = e; f.append(m, el('figcaption', '', T(e, h))); $('gal').append(f); }

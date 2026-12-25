@@ -1,13 +1,13 @@
 /* The Arches in 3D. Needs three.min.js, OrbitControls.js and plandata.js. */
-window.startModel = (st, lb, pickRoom, tr) => {
+window.startModel = (st, lb, pickRoom, tr, view) => {
 const { T, PW, PD, FD, walls, swalls, twalls, cols, tcols, fin, furnF, furnS, furnT, steps, names, pieces } = PLAN;
-let view = 'floor', full = false, furn = true, eve = false;
-const rend = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+let full = false, furn = true, eve = false;
+const rend = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!window.keepPicture });
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,1,900);
 rend.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.6:2));rend.outputEncoding=THREE.sRGBEncoding;rend.shadowMap.enabled=true;rend.shadowMap.type=THREE.PCFSoftShadowMap;rend.shadowMap.autoUpdate=false;st.prepend(rend.domElement);
 const hemi=new THREE.HemisphereLight(0xffffff,0x8694c6,.55);sc.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1df,.63);sun.position.set(-55,95,70);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth<900?1024:2048,innerWidth<900?1024:2048);Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:1,far:300});sun.shadow.bias=-.0006;sun.shadow.normalBias=.08;sc.add(sun);
-const C={wall:0xf7f4ee,cap:0x0d3229,col:0x0d3229,slab:0xd9d6cf,tile:0xe9dfcd,wet:0xa49a86,deck:0xb9bbc0,wood:0x8a5d3f,linen:0xf1e6d6,clay:0xc4704a,white:0xffffff,rug:0xb8aca0,sofa:0xa99684,dark:0x34353c,stone:0x8d9096,steel:0xb4bac2,leaf:0x4e8a4a,door:0xb98255,step:0xc9c7c2,plot:0xcfd4cf,road:0x8d9691,line:0xdcb878};
+const C={wall:0xf7f4ee,cap:0x4f8f7b,col:0xdcb878,slab:0xd9d6cf,tile:0xe9dfcd,wet:0xa49a86,deck:0xb9bbc0,wood:0x8a5d3f,linen:0xf1e6d6,clay:0xc4704a,white:0xffffff,rug:0xb8aca0,sofa:0xa99684,dark:0x34353c,stone:0x8d9096,steel:0xb4bac2,leaf:0x4e8a4a,door:0xb98255,step:0xc9c7c2,plot:0xcfd4cf,road:0x8d9691,line:0xdcb878};
 Object.assign(C,{champ:0xcbb48f,stonef:0xeadec9,stonef_b:0xc4b492,groove:0x9a8a6d,teakp:0x9a623c,teak_b:0x4a2e1b,teaks:0xa86f43,blackm:0x1b1b1e,brass:0xc9a062,marbled:0x202024,paint:0xf3ede2,stone1:0xffffff,stone2:0xcdb995,teak:0xffffff,teakd:0x5f3a24,bronze:0x5a4430,jaali:0xb08152,gran:0x3b3d42,grass:0x5d8c49,lawn:0x86936c,road2:0x6b6d72,pave:0xc9c4b8,kerb:0xe2ded4,trunk:0x6d5238,tree:0x4d8347,tree2:0x68994f,glow:0xfff3dc});
 const M={};for(const k in C)M[k]=new THREE.MeshPhongMaterial({color:C[k],side:THREE.DoubleSide,shininess:6,specular:0x111111});
 const tex=(w,h,fw,fh,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/fw,1/fh);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
@@ -83,16 +83,17 @@ const build3=()=>{parts.forEach(g=>{sc.remove(g);g.traverse(o=>o.geometry&&o.geo
  if(view!='floor'&&view!='terrace'){const s=stiltG(view=='stilt'||view=='apart'?cut:1e9,view=='all');s.st=1;put(s,0)}
  if(view=='floor')put(floorG(cut),0);
  if(view=='all'||view=='apart'){const one=floorG(cut);for(let i=1;i<5;i++)put(i==1?one:one.clone(),i*(10+g));const t=terrG(cut,view=='all');t.st=1;put(t,view=='all'?50:5*19);if(view=='all'){put(site3D(),0);put(facG(),0)}}
- const L=(t,x,y,h,id)=>{const e=document.createElement(id?'button':'span');e.textContent=t;if(id){e.dataset.id=id;e.onclick=()=>pickRoom(id)}lb.append(e);lab.push({e,p:[x-ox,h,y-oy]})};
- if(view=='floor')for(const r of PLAN.rooms)if(st.clientWidth>560||!/bath/.test(r.id))L(tr(r.sh||r.n,r.shh||r.h),r.at[0],r.at[1],furn?3:.5,r.id);
+ const L=(t,x,y,h,id,q)=>{const e=document.createElement(id?'button':'span');e.textContent=t;if(q){const m=document.createElement('small');m.textContent=q;e.append(m)}if(id){e.dataset.id=id;e.onclick=()=>pickRoom(id)}lb.append(e);lab.push({e,p:[x-ox,h,y-oy]})};
+ if(view=='floor')for(const r of PLAN.rooms)if(st.clientWidth>330||!/bath/.test(r.id))L(tr(r.sh||r.n,r.shh||r.h),r.at[0],r.at[1],furn?3:.5,r.id,/bath|balcony/.test(r.id)?'':r.a+tr(' sq ft',' वर्ग फुट'));
  if(view=='stilt')for(const[n,h,x,y]of[['Covered parking','कवर्ड पार्किंग',9,10],['Stairs','सीढ़ियां',27.3,16],['Lift','लिफ्ट',24.98,24.3]])L(tr(n,h),x,y,3);
+ if(view=='terrace')for(const[n,h,x,y]of[['Room 1','कमरा 1',25.5,4.2],['Room 2','कमरा 2',5.6,4],['Bath 1','बाथ 1',15.35,3.1],['Bath 2','बाथ 2',15.35,9.8],['Open terrace','खुली छत',14,31]])L(tr(n,h),x,y,3);
  if(view=='apart')[['Parking','पार्किंग'],['1st floor','पहली मंज़िल'],['2nd floor','दूसरी मंज़िल'],['3rd floor','तीसरी मंज़िल'],['4th floor','चौथी मंज़िल'],['Terrace','छत']].forEach((n,i)=>L(tr(...n),-3.5,41,i*19+2));
  rend.shadowMap.needsUpdate=true;ask()};
 function aim(top){const w=st.clientWidth,h=st.clientHeight;cam.aspect=w/h;rend.setSize(w,h);
  const S={all:[29,42],apart:[50,70],floor:[0,29],stilt:[0,31],terrace:[0,29]}[view],vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*cam.aspect);
  let d=Math.max(S[1]/Math.sin(vf)*.88,(view=='all'?26:view=='apart'?30:28)/Math.sin(hf)*.95);
- if(top)d*=cam.aspect<1?.72:.9;const dir=top?new THREE.Vector3(0,1,.02):top===0?new THREE.Vector3(0,.03,1):view=='all'?new THREE.Vector3(-.4,.1,1):view=='apart'?new THREE.Vector3(-.55,.6,1):new THREE.Vector3(-.28,1.25,.8);
- ctl.target.set(0,S[0],1.5);cam.position.copy(dir.normalize().multiplyScalar(d)).add(ctl.target);cam.updateProjectionMatrix();ctl.update();ask()}
+ if(top)d*=cam.aspect<1?.72:.9;const dir=top?new THREE.Vector3(0,1,.02):top===0?new THREE.Vector3(0,.03,1):view=='all'?new THREE.Vector3(.34,.1,1):view=='apart'?new THREE.Vector3(-.55,.6,1):new THREE.Vector3(-.28,1.25,.8);
+ const flat=view=='floor'||view=='stilt'||view=='terrace';if(flat&&!top){d=Math.max(24.5/Math.tan(vf),19.6/Math.tan(hf))*1.08;dir.set(-.012,1,.2)}else if(!top&&cam.aspect<.8)d*=1.1;ctl.target.set(0,flat?2:S[0],flat?1:1.5);cam.position.copy(dir.normalize().multiplyScalar(d)).add(ctl.target);cam.updateProjectionMatrix();ctl.update();ask()}
 let sw=0,sh=0;const r3=new ResizeObserver(()=>{if(st.clientWidth&&(st.clientWidth!=sw||st.clientHeight!=sh)){sw=st.clientWidth;sh=st.clientHeight;aim()}});r3.observe(st);
 return { show(v){view=v;build3();if(st.clientWidth)aim()}, furniture(f){furn=f;build3()}, above(){aim(1)}, evening(e){eve=e;mood();ask()}, zoom(k){cam.position.sub(ctl.target).multiplyScalar(k);const l=cam.position.length();if(l<35||l>330)cam.position.multiplyScalar(Math.min(330,Math.max(35,l))/l);cam.position.add(ctl.target);ctl.update();ask()}, words(){build3()} };
 };
