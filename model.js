@@ -83,7 +83,7 @@ const build3=()=>{parts.forEach(g=>{sc.remove(g);g.traverse(o=>o.geometry&&o.geo
  if(view!='floor'&&view!='terrace'){const s=stiltG(view=='stilt'||view=='apart'?cut:1e9,view=='all');s.st=1;put(s,0)}
  if(view=='floor')put(floorG(cut),0);
  if(view=='all'||view=='apart'){const one=floorG(cut);for(let i=1;i<5;i++)put(i==1?one:one.clone(),i*(10+g));const t=terrG(cut,view=='all');t.st=1;put(t,view=='all'?50:5*19);if(view=='all'){put(site3D(),0);put(facG(),0)}}
- const L=(t,x,y,h,id,q)=>{const e=document.createElement(id?'button':'span');e.textContent=t;if(q){const m=document.createElement('small');m.textContent=q;e.append(m)}if(id){e.dataset.id=id;e.onclick=()=>pickRoom(id)}lb.append(e);lab.push({e,p:[x-ox,h,y-oy]})};
+ const L=(t,x,y,h,id,q)=>{const e=document.createElement(id?'button':'span');e.textContent=t;if(q){const m=document.createElement('small');m.textContent=q;m.style.cssText='display:block;font-size:12px;color:#6f4f16';e.append(m)}if(id){e.dataset.id=id;e.onclick=()=>pickRoom(id)}lb.append(e);lab.push({e,p:[x-ox,h,y-oy]})};
  if(view=='floor')for(const r of PLAN.rooms)if(st.clientWidth>330||!/bath/.test(r.id))L(tr(r.sh||r.n,r.shh||r.h),r.at[0],r.at[1],furn?3:.5,r.id,/bath|balcony/.test(r.id)?'':r.a+tr(' sq ft',' वर्ग फुट'));
  if(view=='stilt')for(const[n,h,x,y]of[['Covered parking','कवर्ड पार्किंग',9,10],['Stairs','सीढ़ियां',27.3,16],['Lift','लिफ्ट',24.98,24.3]])L(tr(n,h),x,y,3);
  if(view=='terrace')for(const[n,h,x,y]of[['Room 1','कमरा 1',25.5,4.2],['Room 2','कमरा 2',5.6,4],['Bath 1','बाथ 1',15.35,3.1],['Bath 2','बाथ 2',15.35,9.8],['Open terrace','खुली छत',14,31]])L(tr(n,h),x,y,3);

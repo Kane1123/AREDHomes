@@ -5,7 +5,7 @@ const $ = i => document.getElementById(i), T = (e, h) => document.documentElemen
 const V = { b: { box: $('v3b'), view: 'all', m: null, on: false }, f: { box: $('v3f'), view: 'floor', m: null, on: true } };
 const phone = () => matchMedia('(max-width:900px)').matches; let face = 'b', shown = false, kit = null;
 const script = u => new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.append(s); });
-const tools = () => kit || (kit = script('three.min.js').then(() => script('OrbitControls.js')).then(() => script('model.js')));
+const tools = () => kit || (kit = script('three.min.js?v=b72a38a9').then(() => script('OrbitControls.js?v=b72a38a9')).then(() => script('model.js?v=b72a38a9')));
 async function start(k) {
   const v = V[k]; if (v.m || v.busy || !shown) return; v.busy = true;
   try { await tools(); if (!v.box.clientWidth) return; v.m = startModel(v.box.querySelector('.cv'), v.box.querySelector('.lb'), id => window.showRoom && showRoom(id), T, v.view); v.m.show(v.view); v.box.classList.add('live'); }

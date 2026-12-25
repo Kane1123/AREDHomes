@@ -9,7 +9,7 @@ const T = (e, h) => hi && h ? h : e;
 // WhatsApp links. ?from=instagram in the address is passed on, so you know where a lead came from.
 const from = (new URLSearchParams(location.search).get('from') || '').replace(/[^\w-]/g, '').slice(0, 30);
 const wa = m => 'https://wa.me/' + String(C.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(m + (from ? ' (ref: ' + from + ')' : ''));
-const link = (a, m, any) => { a.href = any ? 'https://wa.me/?text=' + encodeURIComponent(m) : wa(m); a.target = '_blank'; a.rel = 'noopener'; };
+const link = (a, m, any) => { a.href = any ? 'https://wa.me/?text=' + encodeURIComponent(m) : C.whatsapp ? wa(m) : C.office.map; a.target = '_blank'; a.rel = 'noopener'; };
 all('.wa').forEach(a => link(a, 'Hi ARED, I would like to know more about your homes in Rohini.'));
 
 // Phone-sized copies exist for these pictures. Any other picture is used as it is.
@@ -102,8 +102,8 @@ function drawProject() {
   if (p.priority) { $('pa').textContent = T('Choose your floor', 'अपना फ्लोर चुनें'); $('pa').href = '#' + p.id; $('pa').removeAttribute('target'); }
   drawPriority();
   if (p.stage == 'available') { $('pa').href = '#visit'; $('pa').removeAttribute('target'); }
-  $('pt').hidden = !p.tour; $('pg').hidden = p.stage != 'soon'; $('looks').hidden = !p.looks; $('pp').hidden = !p.plan; $('pp').href = '#' + p.id + '-plan';
-  if (p.plan && !window.planWanted) { window.planWanted = true; const add = u => new Promise(ok => { const s = el('script'); s.src = u; s.onload = ok; document.body.append(s); }); add('plandata.js').then(() => add('plan.js')).then(() => { toPlan(); return add('views.js'); }); }
+  $('pt').hidden = !p.tour; if ($('pg')) $('pg').hidden = p.stage != 'soon'; $('looks').hidden = !p.looks; $('pp').hidden = !p.plan; $('pp').href = '#' + p.id + '-plan';
+  if (p.plan && !window.planWanted) { window.planWanted = true; const add = u => new Promise(ok => { const s = el('script'); s.src = u; s.onload = ok; document.body.append(s); }); add('plandata.js?v=b72a38a9').then(() => add('plan.js?v=b72a38a9')).then(() => { toPlan(); return add('views.js?v=b72a38a9'); }); }
   if (window.drawPlan) drawPlan(!!p.plan); else $('plan').hidden = !p.plan;
   $('pi').parentElement.classList.toggle('has3', !!p.plan); window.viewsWanted = !!p.plan; if (window.drawViews) drawViews(!!p.plan); else { $('views').hidden = !p.plan; $('pi').hidden = !!p.plan; }
   if (p.plan) link($('psh'), `Floor plan, room sizes and direction of ${p.name}, ${p.sector}: ${location.href.split('#')[0]}#${p.id}-plan`, true); picture($('pi'), p);
@@ -134,7 +134,7 @@ const ask = (a, n, p, d, t) => link(a, `Hi ARED${n ? ', I am ' + n : ''}. I woul
 function visit() { ask($('vs'), $('v1').value.trim(), 'v4', 'v2', 'v3'); ask($('bs'), '', 'b1', 'b2', 'b3'); }
 $('v-visit').oninput = $('book').oninput = visit;
 if (C.phone) { const a = el('a', '', C.phone); a.href = 'tel:' + C.phone; $('tel').append(a); $('tel').hidden = false; }
-all('.ig').forEach(a => { a.href = 'https://www.instagram.com/' + (C.instagram ? encodeURIComponent(C.instagram.replace('@', '')) + '/' : ''); a.target = '_blank'; a.rel = 'noopener'; });
+all('.ig').forEach(a => { if (!C.instagram) { a.remove(); return; } a.href = 'https://www.instagram.com/' + (C.instagram ? encodeURIComponent(C.instagram.replace('@', '')) + '/' : ''); a.target = '_blank'; a.rel = 'noopener'; });
 
 // 360 walkthrough
 let back, pushed = false;
@@ -142,7 +142,7 @@ const shut = () => { $('ov').classList.remove('on'); document.body.style.overflo
 const close = () => { if (!$('ov').classList.contains('on')) return; if (pushed) { pushed = false; history.back(); } shut(); };
 const tour = (b, room) => {
   back = b; const fr = $('ov').querySelector('iframe'); if (fr && room) fr.contentWindow.postMessage({ room }, '*');
-  if (!$('ov').querySelector('iframe')) { const f = el('iframe'); f.src = 'tour.html' + (room ? '#' + room : ''); f.title = '360 degree walkthrough'; f.allow = 'fullscreen'; $('ov').prepend(f); }
+  if (!$('ov').querySelector('iframe')) { const f = el('iframe'); f.src = 'tour.html?v=b72a38a9' + (room ? '#' + room : ''); f.title = '360 degree walkthrough'; f.allow = 'fullscreen'; $('ov').prepend(f); }
   $('ov').classList.add('on'); document.body.style.overflow = 'hidden'; $('cl').focus(); try { history.pushState({ tour: 1 }, ''); pushed = true; } catch (e) {}
 };
 all('.tour').forEach(b => b.onclick = () => tour(b)); $('prt').onclick = e => tour(e.target, e.target.dataset.room);
@@ -170,7 +170,7 @@ function drawPeople() {
   for (const p of L) { const d = el('div'); if (p.photo) { const m = new Image(); m.src = p.photo; m.alt = p.name; d.append(m); } d.append(el('h3', '', T(p.name, p.nameHi)), el('p', 's', T(p.role, p.roleHi))); $('pg2').append(d); }
 }
 function lang() {
-  document.documentElement.lang = hi ? 'hi' : 'en'; all('[data-hi]').forEach(e => { if (!en.has(e)) en.set(e, e.textContent); e.textContent = hi ? e.dataset.hi : en.get(e); });
+  document.documentElement.lang = hi ? 'hi' : 'en'; all('[data-hi]').forEach(e => { if (!en.has(e)) en.set(e, e.textContent); e.textContent = hi ? e.dataset.hi : en.get(e); if (!C.whatsapp && /व्हाट्सऐप/.test(e.dataset.hi)) e.textContent = T('Call our office', 'ऑफिस में कॉल करें'); });
   $('lang').textContent = hi ? 'English' : 'हिंदी'; $('lang').lang = hi ? 'en' : 'hi'; days(); drawProjects(); drawProject(); drawPeople(); drawOffice(); drawLook(); visit();
 }
 $('lang').onclick = () => { hi = !hi; lang(); try { localStorage.setItem('ared-lang', hi ? 'hi' : 'en'); } catch (e) {} };

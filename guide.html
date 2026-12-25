@@ -66,24 +66,24 @@ p{margin:0;max-width:58ch;text-wrap:pretty}a{color:inherit}ul,ol{margin:0;paddin
 </main>
 <style>footer{background:var(--em);color:#c6d8d0}footer .w{padding-block:clamp(64px,8vw,112px) 48px}footer h2{color:#fff;max-width:18ch}footer .sm{display:grid;gap:10px;margin-top:clamp(48px,6vw,88px);font-size:14px}footer .sm p{max-width:92ch}footer .t{color:#fff}</style>
 <footer><div class="w"><h2>Rather buy a floor than build on a plot?</h2><p class="lead">ARED has been building homes in Rohini since 1987. View one by appointment, and compare it with everything on this page.</p><div class="row"><a class="b g wa" data-m="Hi ARED, I would like to know about your floors in Rohini." href="#">Ask about our homes</a><a class="t" href="index.html#projects">See our homes</a></div><div class="sm"><p>Page updated <span id="up"></span>.</p><p>Office: <a href="https://www.google.com/maps/search/?api=1&query=Ashok%20Properties%2C%20Sector%2024%2C%20Rohini%2C%20Delhi&query_place_id=ChIJXx_zBsgGDTkR-V2VN2xwv0s" target="_blank" rel="noopener">Bhagwan Mahavir Marg, Pocket 15, Sector 24, Rohini, Delhi 110085</a></p><p>Ashok Real Estate Developers, Rohini, Delhi. This page is general information, not legal or financial advice. Schemes, prices and dates change, so confirm them on the official site before you pay. The building picture is computer-generated.</p></div></div></footer>
-<script src="site.js"></script><script src="updates.js"></script>
+<script src="site.js?v=b72a38a9"></script><script src="updates.js?v=b72a38a9"></script>
 <script>
 {
 const $=i=>document.getElementById(i),D=window.DESK,n=new Date(),today=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
-const X=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),shut=o=>o.shut||(o.closes&&today>o.closes),num=String(window.ARED?.whatsapp||'').replace(/\D/g,''),wa=m=>'https://wa.me/'+num+'?text='+encodeURIComponent(m);
+const X=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),shut=o=>o.shut||(o.closes&&today>o.closes),num=String(window.ARED?.whatsapp||'').replace(/\D/g,''),wa=m=>num?'https://wa.me/'+num+'?text='+encodeURIComponent(m):window.ARED.office.map;
 $('up').textContent=D.updated;
 document.querySelectorAll('.wa').forEach(a=>{a.href=wa(a.dataset.m);a.target='_blank';a.rel='noopener'});
 $('dl').innerHTML=D.dates.map(d=>`<li class="${shut(d)?'off':''}"><a href="${X(d.to)}"><div class="big">${X(d.day)}</div><p class="s">${shut(d)?'Closed. ':''}${X(d.what)}</p></a></li>`).join('');
 const top=Math.max(...D.plots.map(p=>p[1]));
-$('bars').innerHTML=D.plots.map(([a,c])=>`<li><span>${a} sq m</span><i style="width:${c/top*100}%"></i><b>₹${c.toFixed(2)} cr</b></li>`).join('');
+$('bars').innerHTML=D.plots.map(([a,c])=>`<li><span>${Math.round(a*10.7639).toLocaleString('en-IN')} sq ft</span><i style="width:${c/top*100}%"></i><b>₹${c.toFixed(2)} cr</b></li>`).join('');
 const F=[['All',()=>1],['Rohini',p=>p.place=='Rohini'],['Sonipat and Kundli',p=>p.place=='Sonipat'],['Homes',p=>p.kind=='Homes'],['Plots',p=>p.kind=='Plots'],['Commercial',p=>p.kind=='Commercial']];let on=0;
 const draw=()=>{$('fl').innerHTML=F.map((f,i)=>`<button aria-pressed="${i==on}" data-i="${i}">${f[0]}</button>`).join('');$('pl').innerHTML=D.projects.filter(F[on][1]).map(p=>`<li><div class="big">${X(p.name)}</div><p class="s">${X(p.area)}, by ${X(p.by)}</p><dl><div><dt>What</dt><dd>${X(p.what)}</dd></div><div><dt>Listed price</dt><dd>${X(p.price)}</dd></div><div><dt>Possession</dt><dd>${X(p.ready)}</dd></div><div><dt>RERA number</dt><dd>${X(p.rera)}</dd></div></dl><div class="row"><a class="t" target="_blank" rel="noopener" href="${X(wa('Hi ARED, please tell me about '+p.name+', '+p.area+'.'))}">Ask about this project</a><a class="t s" href="${X(p.link)}">See the source</a></div></li>`).join('')};draw();
 $('fl').onclick=e=>{const b=e.target.closest('button');if(b){on=+b.dataset.i;draw();$('fl').children[on].focus()}};
 $('fs').innerHTML=D.flats.map(f=>`<li class="${shut(f)?'off':''}"><h3>${X(f.name)}</h3><span>${X(f.where)}<br><span class="s sm">${X(f.who)}</span></span><span>${X(f.offer)}</span><span class="st">${f.closes&&shut(f)?'Closed. Check DDA for an extension':X(f.status)}</span></li>`).join('');
-const q=()=>{const v=['q1','q2','q3'].map(i=>$(i).value);$('out').textContent=v.includes('0')?'Not under this scheme. '+(v[0]=='0'?'Family income must be ₹9 lakh or less.':v[1]=='0'?'The home must cost ₹35 lakh or less.':'It is for families without a pucca house.'):v.includes('')?'Your answer shows here.':'You may qualify, if the loan is ₹25 lakh or less and the carpet area is 120 sq m or less. Check with your bank.'};$('pm').onchange=q;q();
+const q=()=>{const v=['q1','q2','q3'].map(i=>$(i).value);$('out').textContent=v.includes('0')?'Not under this scheme. '+(v[0]=='0'?'Family income must be ₹9 lakh or less.':v[1]=='0'?'The home must cost ₹35 lakh or less.':'It is for families without a pucca house.'):v.includes('')?'Your answer shows here.':'You may qualify, if the loan is ₹25 lakh or less and the carpet area is 1,292 sq ft (120 sq m) or less. Check with your bank.'};$('pm').onchange=q;q();
 $('weekly').onsubmit=e=>{e.preventDefault();const t=['t1','t2','t3','t4'].filter(i=>$(i).checked).map(i=>$(i).value),nm=$('nm').value.trim();
  if(!t.length){$('msg').textContent='Pick at least one thing to hear about.';return}
- if(!num){$('msg').textContent='Preview only: joining starts working once ARED’s WhatsApp number is added.';return}
+ if(!num){$('msg').textContent='The weekly update opens soon. Until then, call our office.';return}
  const u=wa(`Hi ARED${nm?', I am '+nm:''}. Please add me to the weekly update for: ${t.join(', ')}.`);$('msg').innerHTML=`<a href="${X(u)}" target="_blank" rel="noopener">Open WhatsApp and press send to join.</a> Save our number so the update reaches you.`;window.open(u,'_blank','noopener')};
 }
 </script>
