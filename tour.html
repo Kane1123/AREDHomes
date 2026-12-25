@@ -102,6 +102,6 @@ const up=e=>{pts.delete(e.pointerId);pd=0;const g=()=>{if(pts.size||Math.abs(vx)
 cv.addEventListener('dblclick',()=>{zoom=zoom>1.2?1:1.7;ask()});
 st.tabIndex=0;st.addEventListener('keydown',e=>{const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(m){e.preventDefault();yaw+=m[0];pit+=m[1];lim();ask()}});
 const rs=new ResizeObserver(ask);rs.observe(cv);
-go('living',1);
+const want=r=>go(S[r]?r:'living',1);addEventListener('message',e=>{if(e.data&&S[e.data.room]){play=false;want(e.data.room)}});want(location.hash.slice(1));
 }
 </script></body></html>

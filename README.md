@@ -20,6 +20,9 @@ High-rises: add the RERA number in `rera` before the project goes online. To hol
 ## Buyer's guide
 The page is `guide.html`. Its news and listings are in `updates.js`.
 
+## Floor plan
+The plan, room sizes and 3D model of The Arches come from the architect's drawing and live in `plandata.js`. If the drawing changes, ask for that file to be redrawn. Never upload the architect's PDFs: they carry the address.
+
 ## Priority list
 In `site.js`, The Regent has a `priority` part. Add a floor number to `taken` once it is promised, e.g. `taken: [2]`. Delete the whole part to close the list. Any upcoming four-floor project can have one.
 

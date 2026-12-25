@@ -38,6 +38,7 @@ window.ARED = {
        image   the name of a picture uploaded beside this file. Leave "" to show a drawing.
        rera    RERA number. Add it before a high-rise goes online.
        tour    true shows the 360 degree walkthrough
+       plan    true shows the floor plan section
        looks   true shows the three interior looks
      The lines ending in Hi are the Hindi versions.                            */
   projects: [
@@ -59,6 +60,7 @@ window.ARED = {
         ["Lift", "and stilt parking", "लिफ्ट", "और स्टिल्ट पार्किंग"]
       ],
       tour: true,
+      plan: true,        // the floor plan section, drawn in plandata.js
       looks: true,
       gallery: [
         ["arches-evening.jpg", "The front in the evening", "शाम को सामने का हिस्सा"],

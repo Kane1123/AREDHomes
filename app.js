@@ -9,7 +9,7 @@ const T = (e, h) => hi && h ? h : e;
 // WhatsApp links. ?from=instagram in the address is passed on, so you know where a lead came from.
 const from = (new URLSearchParams(location.search).get('from') || '').replace(/[^\w-]/g, '').slice(0, 30);
 const wa = m => 'https://wa.me/' + String(C.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(m + (from ? ' (ref: ' + from + ')' : ''));
-const link = (a, m) => { a.href = wa(m); a.target = '_blank'; a.rel = 'noopener'; };
+const link = (a, m, any) => { a.href = any ? 'https://wa.me/?text=' + encodeURIComponent(m) : wa(m); a.target = '_blank'; a.rel = 'noopener'; };
 all('.wa').forEach(a => link(a, 'Hi ARED, I would like to know more about your homes in Rohini.'));
 
 // Phone-sized copies exist for these pictures. Any other picture is used as it is.
@@ -76,7 +76,8 @@ let now = null, page = 'home';
 // The floating WhatsApp button waits until the first screen is passed, and steps aside at the footer
 const float = () => {
   const end = document.querySelector('footer').getBoundingClientRect().top < innerHeight - 40;
-  $('wa').hidden = page == 'visit' || scrollY < innerHeight * .7 || end;
+  const r = $('plan').getBoundingClientRect(), onPlan = page == 'project' && !$('plan').hidden && r.top < innerHeight - 60 && r.bottom > innerHeight - 90;
+  $('wa').hidden = onPlan || page == 'visit' || scrollY < innerHeight * .7 || end;
   $('dock').classList.toggle('off', page == 'visit' || (page == 'home' && $('book').getBoundingClientRect().bottom > 90)); // on phones
 };
 addEventListener('scroll', float, { passive: true });
@@ -101,18 +102,22 @@ function drawProject() {
   if (p.priority) { $('pa').textContent = T('Choose your floor', 'अपना फ्लोर चुनें'); $('pa').href = '#' + p.id; $('pa').removeAttribute('target'); }
   drawPriority();
   if (p.stage == 'available') { $('pa').href = '#visit'; $('pa').removeAttribute('target'); }
-  $('pt').hidden = !p.tour; $('pg').hidden = p.stage != 'soon'; $('looks').hidden = !p.looks; picture($('pi'), p);
+  $('pt').hidden = !p.tour; $('pg').hidden = p.stage != 'soon'; $('looks').hidden = !p.looks; $('pp').hidden = !p.plan; $('pp').href = '#' + p.id + '-plan';
+  if (p.plan && !window.planWanted) { window.planWanted = true; const add = u => new Promise(ok => { const s = el('script'); s.src = u; s.onload = ok; document.body.append(s); }); add('plandata.js').then(() => add('plan.js')).then(toPlan); }
+  if (window.drawPlan) drawPlan(!!p.plan); else $('plan').hidden = !p.plan;
+  if (p.plan) link($('psh'), `Floor plan, room sizes and direction of ${p.name}, ${p.sector}: ${location.href.split('#')[0]}#${p.id}-plan`, true); picture($('pi'), p);
   $('pf').textContent = ''; for (const f of p.facts || []) { const l = el('li'); l.append(el('b', '', T(f[0], f[2])), el('span', 's', T(f[1], f[3]))); $('pf').append(l); }
   $('gal').textContent = ''; $('gal').hidden = !(p.gallery || []).length; for (const [s, e, h] of p.gallery || []) { const f = el('figure'), m = new Image(); m.loading = 'lazy'; src(m, s, '(max-width:760px) 120vw, 46vw'); m.alt = e; f.append(m, el('figcaption', '', T(e, h))); $('gal').append(f); }
 }
 
 // Pages: #home, #projects, #visit, #about, or a project's id
+let wantPlan = false; const toPlan = () => { if (wantPlan && !$('plan').hidden) { wantPlan = false; setTimeout(() => $('plan').scrollIntoView(), 60); } };
 function route(first) {
   document.documentElement.classList.remove('deep');
-  const h = location.hash.slice(1) || 'home'; const p = P.find(x => x.id == h), v = p ? 'project' : ['home', 'projects', 'visit', 'about'].includes(h) ? h : 'home';
+  let h = location.hash.slice(1) || 'home'; wantPlan = h.endsWith('-plan'); h = h.replace(/-plan$/, ''); const p = P.find(x => x.id == h), v = p ? 'project' : ['home', 'projects', 'visit', 'about'].includes(h) ? h : 'home';
   if (v == 'visit' && now) $('v4').value = now.stage == 'available' ? now.name : UP; now = p || null; floor = 0; drawProject(); drawLook(); visit();
   all('main').forEach(m => m.hidden = m.id != 'v-' + v); all('#bar nav a').forEach(a => a.hash == '#' + (p ? 'projects' : v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  page = v; float(); if (first !== true) { scrollTo(0, 0); $('v-' + v).querySelector('h1').focus({ preventScroll: true }); }
+  page = v; float(); toPlan(); if (first !== true) { if (location.hash.endsWith('-plan')) return; scrollTo(0, 0); $('v-' + v).querySelector('h1').focus({ preventScroll: true }); }
 }
 addEventListener('hashchange', route);
 
@@ -134,10 +139,12 @@ all('.ig').forEach(a => { a.href = 'https://www.instagram.com/' + (C.instagram ?
 let back, pushed = false;
 const shut = () => { $('ov').classList.remove('on'); document.body.style.overflow = ''; back && back.focus({ preventScroll: true }); };
 const close = () => { if (!$('ov').classList.contains('on')) return; if (pushed) { pushed = false; history.back(); } shut(); };
-all('.tour').forEach(b => b.onclick = () => {
-  back = b; if (!$('ov').querySelector('iframe')) { const f = el('iframe'); f.src = 'tour.html'; f.title = '360 degree walkthrough'; f.allow = 'fullscreen'; $('ov').prepend(f); }
+const tour = (b, room) => {
+  back = b; const fr = $('ov').querySelector('iframe'); if (fr && room) fr.contentWindow.postMessage({ room }, '*');
+  if (!$('ov').querySelector('iframe')) { const f = el('iframe'); f.src = 'tour.html' + (room ? '#' + room : ''); f.title = '360 degree walkthrough'; f.allow = 'fullscreen'; $('ov').prepend(f); }
   $('ov').classList.add('on'); document.body.style.overflow = 'hidden'; $('cl').focus(); try { history.pushState({ tour: 1 }, ''); pushed = true; } catch (e) {}
-});
+};
+all('.tour').forEach(b => b.onclick = () => tour(b)); $('prt').onclick = e => tour(e.target, e.target.dataset.room);
 addEventListener('popstate', () => { if ($('ov').classList.contains('on')) { pushed = false; shut(); } }); // the phone's back button closes the tour
 $('cl').onclick = close; addEventListener('keydown', e => e.key == 'Escape' && close());
 
