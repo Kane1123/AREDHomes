@@ -27,7 +27,7 @@ window.ARED = {
   },
 
   /* ABOUT US: people to show on the About us page. The section stays hidden while this is empty.
-     Example: { name: "Full name", nameHi: "", role: "Founder", roleHi: "", photo: "img/name.jpg" }  */
+     Example: { name: "Full name", nameHi: "", role: "Founder", roleHi: "", photo: "name.jpg" }  */
   people: [],
 
   /* PROJECTS
@@ -35,7 +35,7 @@ window.ARED = {
        id      short name for the link, small letters and hyphens
        type    "Low-rise", "High-rise" or "Commercial"
        stage   "available", "soon" or "completed"
-       image   a picture in the img folder. Leave "" to show a drawing.
+       image   the name of a picture uploaded beside this file. Leave "" to show a drawing.
        rera    RERA number. Add it before a high-rise goes online.
        tour    true shows the 360 degree walkthrough
        looks   true shows the three interior looks
@@ -49,7 +49,7 @@ window.ARED = {
       stage: "available",
       status: "2 of 4 floors available", statusHi: "4 में से 2 फ्लोर उपलब्ध",
       rera: "",
-      image: "img/arches-day.jpg",
+      image: "arches-day.jpg",
       line: "Four homes, one to a floor, looking out on a park.",
       lineHi: "चार घर, हर मंज़िल पर एक, सामने पार्क।",
       facts: [
@@ -61,10 +61,10 @@ window.ARED = {
       tour: true,
       looks: true,
       gallery: [
-        ["img/arches-evening.jpg", "The front in the evening", "शाम को सामने का हिस्सा"],
-        ["img/dining.jpg", "Dining for six", "छह लोगों की डाइनिंग"],
-        ["img/kitchen.jpg", "Kitchen", "रसोई"],
-        ["img/bath.jpg", "Bathroom", "बाथरूम"]
+        ["arches-evening.jpg", "The front in the evening", "शाम को सामने का हिस्सा"],
+        ["dining.jpg", "Dining for six", "छह लोगों की डाइनिंग"],
+        ["kitchen.jpg", "Kitchen", "रसोई"],
+        ["bath.jpg", "Bathroom", "बाथरूम"]
       ]
     },
     {
@@ -104,22 +104,6 @@ window.ARED = {
       tour: false, looks: false, gallery: []
     },
     {
-      id: "high-rise-one",
-      name: "High-rise One",  nameHi: "हाई-राइज़ वन",
-      sector: "Rohini",  sectorHi: "रोहिणी",
-      type: "High-rise",
-      stage: "soon",
-      status: "Upcoming",  statusHi: "जल्द आ रहा है",
-      rera: "",
-      image: "",
-      line: "New high-rise apartments in Rohini. Details to follow.",
-      lineHi: "रोहिणी में नए हाई-राइज़ अपार्टमेंट। जानकारी जल्द।",
-      facts: [
-        ["High-rise", "apartments", "हाई-राइज़", "अपार्टमेंट"]
-      ],
-      tour: false, looks: false, gallery: []
-    },
-    {
       id: "the-monarch",
       name: "The Monarch",  nameHi: "द मोनार्क",
       sector: "Rohini",  sectorHi: "रोहिणी",
@@ -148,22 +132,6 @@ window.ARED = {
       lineHi: "स्टिल्ट पार्किंग के ऊपर चार फ्लोर। पहले जुड़ें, प्लान सबसे पहले देखें।",
       facts: [
         ["Stilt + 4", "low-rise, with parking below", "स्टिल्ट + 4", "लो-राइज़, नीचे पार्किंग"]
-      ],
-      tour: false, looks: false, gallery: []
-    },
-    {
-      id: "high-rise-two",
-      name: "High-rise Two",  nameHi: "हाई-राइज़ टू",
-      sector: "Rohini",  sectorHi: "रोहिणी",
-      type: "High-rise",
-      stage: "soon",
-      status: "Upcoming",  statusHi: "जल्द आ रहा है",
-      rera: "",
-      image: "",
-      line: "New high-rise apartments in Rohini. Details to follow.",
-      lineHi: "रोहिणी में नए हाई-राइज़ अपार्टमेंट। जानकारी जल्द।",
-      facts: [
-        ["High-rise", "apartments", "हाई-राइज़", "अपार्टमेंट"]
       ],
       tour: false, looks: false, gallery: []
     },

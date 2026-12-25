@@ -14,13 +14,13 @@ all('.wa').forEach(a => link(a, 'Hi ARED, I would like to know more about your h
 
 // Phone-sized copies exist for these pictures. Any other picture is used as it is.
 const SIZES = {"arches-day": [640, 1080, 1440], "arches-evening": [640, 1080, 1440], "bath": [640, 1080, 1600], "bedroom": [640, 1080, 1600], "dining": [640, 1080, 1600], "kitchen": [640, 1080, 1600], "living": [640, 1080, 1600], "modern-bedroom": [640, 1080, 1600], "modern-living": [640, 1080, 1600], "walnut-bedroom": [640, 1080, 1600], "walnut-living": [640, 1080, 1600]};
-const src = (m, u, sizes) => { const n = u.replace(/^img\/|\.jpg$/g, ''), v = SIZES[n]; if (v) { m.sizes = sizes; m.srcset = v.map(w => `img/${n}-${w}.webp ${w}w`).join(', '); } m.decoding = 'async'; m.src = u; };
+const src = (m, u, sizes) => { const n = u.replace(/^img\/|\.jpg$/g, ''), v = SIZES[n]; if (v) { m.sizes = sizes; m.srcset = v.map(w => `${n}-${w}.webp ${w}w`).join(', '); } m.decoding = 'async'; m.src = u; };
 
 // The three looks, shared by the home page and project pages
 const LOOKS = [
-  ['Royal ivory', 'रॉयल आइवरी', 'linear-gradient(90deg,#efe6d8 50%,#0f4a3d 0)', 'img/living.jpg', 'img/bedroom.jpg'],
-  ['Dark walnut', 'डार्क वॉलनट', 'linear-gradient(90deg,#4a2a18 50%,#7d2c3c 0)', 'img/walnut-living.jpg', 'img/walnut-bedroom.jpg'],
-  ['Light modern', 'लाइट मॉडर्न', 'linear-gradient(90deg,#f4f3ef 50%,#9db39a 0)', 'img/modern-living.jpg', 'img/modern-bedroom.jpg']];
+  ['Royal ivory', 'रॉयल आइवरी', 'linear-gradient(90deg,#efe6d8 50%,#0f4a3d 0)', 'living.jpg', 'bedroom.jpg'],
+  ['Dark walnut', 'डार्क वॉलनट', 'linear-gradient(90deg,#4a2a18 50%,#7d2c3c 0)', 'walnut-living.jpg', 'walnut-bedroom.jpg'],
+  ['Light modern', 'लाइट मॉडर्न', 'linear-gradient(90deg,#f4f3ef 50%,#9db39a 0)', 'modern-living.jpg', 'modern-bedroom.jpg']];
 let look = 0, bed = 0;
 const pics = (box, room) => LOOKS.forEach((l, i) => { const m = new Image(); m.loading = 'lazy'; m.dataset.u = l[3 + room]; m.alt = l[0] + (room ? ' bedroom' : ' living and dining room'); m.dataset.k = i + '' + room; if (!room) m.style.objectPosition = '64% 50%'; else m.style.objectPosition = '36% 50%'; box.append(m); });
 all('.arch.x').forEach(b => pics(b, +b.dataset.room));
@@ -65,7 +65,7 @@ function art(p) {
 }
 const picture = (box, p) => { box.innerHTML = ''; if (p.image) { const m = new Image(), top = box.id == 'pi'; if (!top) m.loading = 'lazy'; src(m, p.image, top ? '(max-width:900px) 92vw, 45vw' : '(max-width:900px) 46vw, 30vw'); m.alt = p.stage == 'completed' ? p.name : p.name + ', artist’s impression'; m.style.objectPosition = '46% 62%'; box.append(m); } else box.innerHTML = art(p); };
 const card = p => { const a = el('a', 'card'), i = el('div', 'arch'); a.href = '#' + p.id; picture(i, p); a.append(i, el('div', 'big', T(p.name, p.nameHi)), el('p', 's', T(p.type, TYPES[p.type]) + ', ' + T(p.sector, p.sectorHi)), el('p', 'dot', T(p.status, p.statusHi))); return a; };
-const FILTERS = [['All', 'सभी', () => true], ['Available', 'उपलब्ध', p => p.stage == 'available'], ['Upcoming', 'जल्द आ रहे हैं', p => p.stage == 'soon'], ['Completed', 'पूरे हो चुके', p => p.stage == 'completed'], ...Object.entries(TYPES).map(([e, h]) => [e, h, p => p.type == e])];
+const FILTERS = [['All', 'सभी', () => true], ['Available', 'उपलब्ध', p => p.stage == 'available'], ['Upcoming', 'जल्द आ रहे हैं', p => p.stage == 'soon'], ['Completed', 'पूरे हो चुके', p => p.stage == 'completed'], ...Object.entries(new Set(P.map(p => p.type)).size > 1 ? TYPES : {}).map(([e, h]) => [e, h, p => p.type == e])];
 let pick = 'All';
 function drawProjects() {
   const box = document.querySelector('.types'); box.textContent = ''; $('grid').textContent = ''; $('groups').textContent = '';
@@ -135,7 +135,7 @@ let back, pushed = false;
 const shut = () => { $('ov').classList.remove('on'); document.body.style.overflow = ''; back && back.focus({ preventScroll: true }); };
 const close = () => { if (!$('ov').classList.contains('on')) return; if (pushed) { pushed = false; history.back(); } shut(); };
 all('.tour').forEach(b => b.onclick = () => {
-  back = b; if (!$('ov').querySelector('iframe')) { const f = el('iframe'); f.src = 'tour/index.html'; f.title = '360 degree walkthrough'; f.allow = 'fullscreen'; $('ov').prepend(f); }
+  back = b; if (!$('ov').querySelector('iframe')) { const f = el('iframe'); f.src = 'tour.html'; f.title = '360 degree walkthrough'; f.allow = 'fullscreen'; $('ov').prepend(f); }
   $('ov').classList.add('on'); document.body.style.overflow = 'hidden'; $('cl').focus(); try { history.pushState({ tour: 1 }, ''); pushed = true; } catch (e) {}
 });
 addEventListener('popstate', () => { if ($('ov').classList.contains('on')) { pushed = false; shut(); } }); // the phone's back button closes the tour
