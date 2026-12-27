@@ -13,7 +13,7 @@ const link = (a, m, any) => { a.href = any ? 'https://wa.me/?text=' + encodeURIC
 all('.wa').forEach(a => link(a, 'Hi ARED, I would like to know more about your homes in Rohini.'));
 
 // Phone-sized copies exist for these pictures. Any other picture is used as it is.
-const SIZES = {"arches-day": [640, 1080, 1440], "arches-evening": [640, 1080, 1440], "bath": [640, 1080, 1600], "bedroom": [640, 1080, 1600], "dining": [640, 1080, 1600], "kitchen": [640, 1080, 1600], "living": [640, 1080, 1600], "modern-bedroom": [640, 1080, 1600], "modern-living": [640, 1080, 1600], "walnut-bedroom": [640, 1080, 1600], "walnut-living": [640, 1080, 1600]};
+const SIZES = {"regent-evening": [640, 1080], "regent-day": [640, 1080], "regent-detail": [640, 960], "regent-entrance": [640, 960], "arches-day": [640, 1080, 1440], "arches-evening": [640, 1080, 1440], "bath": [640, 1080, 1600], "bedroom": [640, 1080, 1600], "dining": [640, 1080, 1600], "kitchen": [640, 1080, 1600], "living": [640, 1080, 1600], "modern-bedroom": [640, 1080, 1600], "modern-living": [640, 1080, 1600], "walnut-bedroom": [640, 1080, 1600], "walnut-living": [640, 1080, 1600]};
 const src = (m, u, sizes) => { const n = u.replace(/^img\/|\.jpg$/g, ''), v = SIZES[n]; if (v) { m.sizes = sizes; m.srcset = v.map(w => `${n}-${w}.webp ${w}w`).join(', '); } m.decoding = 'async'; m.src = u; };
 
 // The three looks, shared by the home page and project pages
@@ -109,6 +109,7 @@ function drawProject() {
   if (p.plan) link($('psh'), `Floor plan, room sizes and direction of ${p.name}, ${p.sector}: ${location.href.split('#')[0]}#${p.id}-plan`, true); picture($('pi'), p);
   $('pf').textContent = ''; for (const f of p.facts || []) { const l = el('li'); l.append(el('b', '', T(f[0], f[2])), el('span', 's', T(f[1], f[3]))); $('pf').append(l); }
   $('gal').textContent = ''; $('gal').hidden = !(p.gallery || []).length; for (const [s, e, h] of p.gallery || []) { const f = el('figure'), m = new Image(); m.loading = 'lazy'; src(m, s, '(max-width:760px) 120vw, 46vw'); m.alt = e; f.append(m, el('figcaption', '', T(e, h))); $('gal').append(f); }
+  $('gn').textContent = T(p.note, p.noteHi) || ''; $('gn').parentElement.hidden = !p.note;
 }
 
 // Pages: #home, #projects, #visit, #about, or a project's id

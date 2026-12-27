@@ -82,14 +82,23 @@ window.ARED = {
         taken: []            // floors already promised, e.g. [2] or [2, 4]. Only when it is true.
       },
       rera: "",
-      image: "",
-      line: "Four floors above stilt parking. Join early and see the plans first.",
-      lineHi: "स्टिल्ट पार्किंग के ऊपर चार फ्लोर। पहले जुड़ें, प्लान सबसे पहले देखें।",
+      image: "regent-evening.jpg",
+      line: "Dark stone, warm teak and a park across the road. Four homes, one to a floor.",
+      lineHi: "गहरा पत्थर, सागौन की गर्माहट और सड़क के पार पार्क। चार घर, हर मंज़िल पर एक।",
       facts: [
-        ["Stilt + 4", "low-rise, with parking below", "स्टिल्ट + 4", "लो-राइज़, नीचे पार्किंग"],
-        ["1,292 sq ft", "plot", "1,292 वर्ग फुट", "प्लॉट"]
+        ["4 bedrooms", "on every floor", "4 बेडरूम", "हर मंज़िल पर"],
+        ["1,194 sq ft", "on every floor, wall to wall with the balcony", "1,194 वर्ग फुट", "हर मंज़िल पर, दीवार से दीवार तक, बालकनी सहित"],
+        ["East-facing", "with morning sun and a park in front", "पूर्वमुखी", "सुबह की धूप और सामने पार्क"],
+        ["Lift", "and stilt parking", "लिफ्ट", "और स्टिल्ट पार्किंग"]
       ],
-      tour: false, looks: false, gallery: []
+      note: "Artist’s impressions. The final design may change with approvals.",
+      noteHi: "चित्र कंप्यूटर से बनाए गए हैं। मंज़ूरी के अनुसार अंतिम डिज़ाइन बदल सकता है।",
+      tour: false, looks: false,
+      gallery: [
+        ["regent-day.jpg", "The front in the morning", "सुबह सामने का हिस्सा"],
+        ["regent-detail.jpg", "Stone, teak and soft light lines", "पत्थर, सागौन और रोशनी की पतली लकीरें"],
+        ["regent-entrance.jpg", "The entrance", "प्रवेश द्वार"]
+      ]
     },
     {
       id: "the-sovereign",
